@@ -124,11 +124,6 @@ select { background: white; border: 1px solid #b9ced4; border-radius: 5px; color
 .figure-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
 .figure-scroll > a { display: block; min-width: 1000px; }
 .mobile-figure-hint { display: none; }
-.wordmark { font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -.6px; }
-.title-dot { color: #5b9278; }
-footer { border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 19px; padding-bottom: 22px; }
-footer p, .back-top { font-size: 10px; color: var(--muted); }
-footer p { margin: 0; }
 .notice { padding: 20px 0; font-size: 13px; }
 .notice a { text-decoration: underline; }
 @media (max-width: 1190px) {
@@ -185,9 +180,6 @@ footer p { margin: 0; }
   .visual-heading h3 { font-size: 22px; }
   .visual-copy { font-size: 12px; }
   .mobile-figure-hint { display: block; margin-top: 7px; color: var(--blue); }
-  footer { gap: 12px; flex-wrap: wrap; }
-  footer p { order: 3; width: 100%; font-size: 9px; }
-  .back-top { margin-left: auto; }
 }
 @media (max-width: 370px) {
   .container { width: calc(100% - 28px); }
@@ -235,11 +227,12 @@ h1, h2, h3, .section-aside { text-wrap: balance; }
 .mechanism figure { margin: 0; }
 .mechanism img { display: block; width: 100%; height: auto; }
 .mechanism figcaption { margin-top: .6rem; }
-.mechanism p:first-child { margin-top: 0; }
+.mechanism h4, .mechanism-details h4 { color: var(--ink); font-size: 1.08rem; line-height: 1.45; margin: 0; }
+.mechanism-details h4 { margin-top: 1.35rem; }
 .equations { font: 1.18rem/1.7 Georgia,serif; color: var(--ink); padding: .6rem 1rem; background: var(--light); border-left: 3px solid #739c8a; }
 @media (max-width: 620px) {
   .tab-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 26rem; margin: auto; }
-  .tab-button { font-size: 13px; padding: 6px; min-height: 36px; }
+  .tab-button { font-size: 13px; padding: 6px; min-height: 36px; white-space: normal; text-wrap: balance; line-height: 1.35; align-self: stretch; }
   .compact-table { font-size: 14px; min-width: 18rem; }
   .compact-table th, .compact-table td { padding: .44rem .6rem; }
   .mechanism { grid-template-columns: 1fr; }

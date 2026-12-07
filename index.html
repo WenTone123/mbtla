@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#183d51">
   <title>MBTLA | Supplementary Material</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=20261208-supplement">
+  <link rel="stylesheet" href="assets/style.css?v=20261208-analysis">
   <script src="assets/app.js?v=20261028" defer></script>
 </head>
 <body>
@@ -22,7 +22,7 @@
     <div class="tab-list" role="tablist" aria-label="Content sections">
       <button class="tab-button" type="button" id="tab-results" role="tab" aria-selected="true" aria-controls="results" tabindex="0">Models Introduction</button>
       <button class="tab-button" type="button" id="tab-audio" role="tab" aria-selected="false" aria-controls="audio" tabindex="-1">Audio Examples</button>
-      <button class="tab-button" type="button" id="tab-analysis" role="tab" aria-selected="false" aria-controls="analysis" tabindex="-1">Analysis</button>
+      <button class="tab-button" type="button" id="tab-analysis" role="tab" aria-selected="false" aria-controls="analysis" tabindex="-1">Visualization and Analysis</button>
       <button class="tab-button" type="button" id="tab-supplement" role="tab" aria-selected="false" aria-controls="supplement" tabindex="-1">Paper Supplement</button>
     </div>
   </nav>
@@ -78,23 +78,24 @@
       <p class="fine-print">All examples are 8-second, 16 kHz mono WAV excerpts. Use headphones for comparison. Waveform heights are normalized for display; original playback levels are preserved.</p>
     </div></section>
 
-    <section class="section container tab-panel" id="analysis" role="tabpanel" aria-labelledby="tab-analysis" tabindex="0" hidden><div class="section-heading"><div><p class="eyebrow">INSIDE THE MEMORY</p><h2 id="visual-title">Analysis</h2></div><p class="section-aside">Across blocks<br>and frequency branches</p></div><p class="section-description">Explore how MBTLA retains history, gates channels, and aggregates temporal features. The original manuscript figures are followed by a closer look at all four branches over 1,000 test utterances.</p>
+    <section class="section container tab-panel" id="analysis" role="tabpanel" aria-labelledby="tab-analysis" tabindex="0" hidden><div class="section-heading"><div><p class="eyebrow">INSIDE THE MEMORY</p><h2 id="visual-title">Visualization and Analysis</h2></div><p class="section-aside">Across blocks<br>and frequency branches</p></div><p class="section-description">Explore how MBTLA retains history, gates channels, and aggregates temporal features. The original manuscript figures are followed by a closer look at all four branches over 1,000 test utterances.</p>
+      <div class="visual-heading"><h3>1. Temporal memory across blocks</h3></div>
       <figure class="paper-figure"><div class="figure-topline"><span>FIGURE 2 / TEMPORAL BEHAVIOR</span><a href="assets/temporal-behavior.png" target="_blank" rel="noopener">Open full size ↗</a></div><a href="assets/temporal-behavior.png" target="_blank" rel="noopener"><img src="assets/temporal-behavior.png" alt="Figure 2: No-retention attention maps, adaptive-retention attention maps, and branch-wise retention rates across seven CLA blocks for a representative ten-second utterance." loading="lazy" width="3200" height="1028"></a><figcaption><strong>Figure 2.</strong> Temporal behavior across the seven CLA blocks for a representative 10-second utterance: no-retention attention (top), adaptive-retention attention (middle), and branch-wise retention rates (bottom). White regions in the attention maps are causally unavailable.</figcaption></figure>
       <div class="insight"><span class="insight-label">READING THE FIGURE</span><p>Blocks 1–2 focus on local context, Blocks 3–4 retain multi-second history, and Blocks 5–7 use shorter or intermediate horizons. Smaller retention rates refresh memory faster; rates near one preserve longer context.</p></div>
       <figure class="paper-figure statistics"><div class="figure-topline"><span>FIGURE 3 / DATASET-LEVEL STATISTICS</span><a href="assets/memory-statistics.png" target="_blank" rel="noopener">Open full size ↗</a></div><a href="assets/memory-statistics.png" target="_blank" rel="noopener"><img src="assets/memory-statistics.png" alt="Figure 3: Mean effective memory horizon tau-90 by block, and mean TRA gate and Linear Attention residual ratios, evaluated over 1,000 test utterances." loading="lazy" width="1800" height="646"></a><figcaption><strong>Figure 3.</strong> Dataset-level statistics over 1,000 test utterances: (a) mean τ<sub>90</sub> per block; (b) mean TRA gate and LA residual ratios. τ<sub>90</sub> is the lookback interval containing 90% of the attention mass.</figcaption></figure>
 
-      <div class="visual-heading" id="branch-memory"><p class="eyebrow">A CLOSER LOOK</p><h3>Different branches, different memory spans</h3></div>
+      <div class="visual-heading" id="branch-memory"><p class="eyebrow">A CLOSER LOOK</p><h3>2. Different branches, different memory spans</h3></div>
       <figure class="paper-figure detailed-figure"><div class="figure-topline"><span>FIGURE 4 / BRANCH-SPECIFIC MEMORY</span><a href="assets/branch-memory.png" target="_blank" rel="noopener">Open full size ↗</a></div><div class="figure-scroll"><a href="assets/branch-memory.png" target="_blank" rel="noopener" aria-label="Open the branch-specific attention figure at full size"><img src="assets/branch-memory.png" alt="Four rows of branch-specific attention maps across seven CLA blocks, followed by four retention curves per block. Some branches focus on recent frames while others retain several seconds of history." loading="lazy" width="6900" height="4890"></a></div><figcaption><strong>Figure 4.</strong> The four frequency branches are shown separately across seven blocks. Each attention map is normalized per utterance, then averaged over 1,000 test utterances. The bottom row shows mean retention rates. Panel values give the average lookback containing 90% of attention; white regions are future frames. <span class="mobile-figure-hint">Swipe horizontally to inspect the panels.</span></figcaption></figure>
       <div class="visual-copy"><p>Averaging the branches can hide distinct memory patterns within a block. In Block 3, Branches 2 and 3 look back about <strong>4.60 and 4.71 seconds</strong>, compared with <strong>0.95 and 0.47 seconds</strong> for Branches 1 and 4. The longer-memory branches change across depth: Branch 4 stands out in Block 5, while Branch 2 does so in Block 7.</p><p>Utterance-level paired tests support an overall branch difference in every block. The separation varies: all four branches in Block 2 remain local, and some branch pairs have similar memory spans.</p></div>
 
-      <div class="visual-heading" id="channel-and-context"><p class="eyebrow">CHANNELS & TEMPORAL FEATURES</p><h3>Channel gating and attention output</h3></div>
+      <div class="visual-heading" id="channel-and-context"><p class="eyebrow">CHANNELS & TEMPORAL FEATURES</p><h3>3. Channel gating and attention output</h3></div>
       <figure class="paper-figure detailed-figure"><div class="figure-topline"><span>FIGURE 5 / TRA AND LINEAR ATTENTION</span><a href="assets/tra-la-activity.png" target="_blank" rel="noopener">Open full size ↗</a></div><div class="figure-scroll"><a href="assets/tra-la-activity.png" target="_blank" rel="noopener" aria-label="Open the TRA and Linear Attention subfigures at full size"><img src="assets/tra-la-activity.png" alt="Subfigure a: mean TRA sigmoid gates over time and 40 channels for each block. Subfigure b: absolute Linear Attention context RMS over time and four branches, with a shared yellow-to-red color scale." loading="lazy" width="6900" height="4320"></a></div><figcaption><strong>Figure 5.</strong> <strong>(a)</strong> Mean TRA gates across time and channels. <strong>(b)</strong> Absolute RMS of the Linear Attention context, measured before residual addition and output normalization. Both average 1,000 test utterances; each row uses a shared color scale across all blocks. <span class="mobile-figure-hint">Swipe horizontally to inspect the panels.</span></figcaption></figure>
       <div class="visual-copy"><p><strong>(a) Channel gating.</strong> TRA scales channels selectively. Its overall mean is about 0.65 in the first two blocks and 0.45 in Block 7. <strong>(b) Context magnitude.</strong> Attention output RMS generally increases with depth, although Block 5 shows a decrease. Memory span and output magnitude differ: Block 6, Branch 2 has a short lookback of 0.087 seconds but the largest RMS in that block, 0.711.</p><p class="fine-print">Samples are aligned by mixture onset, so averaging smooths utterance-specific changes. RMS describes learned feature magnitude rather than a branch’s importance to enhancement quality.</p></div>
     </section>
     <section class="section container tab-panel" id="supplement" role="tabpanel" aria-labelledby="tab-supplement" tabindex="0" hidden>
       <h2>Paper Supplement</h2>
       <section class="supp-section">
-        <h3>On-device streaming performance</h3>
+        <h3>1. On-device streaming performance</h3>
         <p>Planned measurements use the standard MBTLA model (34.6M MAC/s, 0.367M parameters). Each call processes one 16-ms hop and carries the recurrent state into the next frame. Frame times include STFT, enhancement and inverse STFT. Empty cells denote pending measurements.</p>
         <div class="compact-scroll" role="region" aria-label="Streaming measurements" tabindex="0">
           <table class="compact-table">
@@ -108,7 +109,7 @@
         </div>
       </section>
       <section class="supp-section">
-        <h3>Public DNS test sets</h3>
+        <h3>2. Public DNS test sets</h3>
         <p>The planned evaluation uses one 16-kHz checkpoint trained on DNS3 mixtures with additional DiDiSpeech speech, without test-set fine-tuning. Paired synthetic clips support reference-based scores. For recordings released without an aligned clean target, DNSMOS P.835 estimates speech quality (SIG), background quality (BAK) and overall quality (OVRL).</p>
         <div class="compact-scroll" role="region" aria-label="Reference-based scores" tabindex="0">
           <table class="compact-table"><caption>Paired clean reference</caption>
@@ -129,20 +130,27 @@
         <p class="source-note">The DNS3 blind row covers the 600 V3 clips in the combined V2/V3 release. DNS5 supplies separate speaker-enrollment clips for both tracks. MBTLA uses only the noisy input. Both DNS3 and DNS5 also publish development sets. The blind rows above use the evaluation releases. <a href="https://github.com/microsoft/DNS-Challenge/blob/interspeech2020/master/datasets/test_set/README.md">DNS1</a> · <a href="https://github.com/microsoft/DNS-Challenge/blob/master/download_dns_v2_v3_blindset.sh">DNS3 blind</a> / <a href="https://github.com/microsoft/DNS-Challenge/blob/master/README-DNS3.md">dev</a> · <a href="https://github.com/microsoft/DNS-Challenge/blob/master/download-dns5-blind-testset.sh">DNS5 blind</a> / <a href="https://github.com/microsoft/DNS-Challenge/blob/master/download-dns5-dev-testset.sh">dev</a>.</p>
       </section>
       <section class="supp-section">
-        <h3>How MBTLA relates to mLSTM</h3>
+        <h3>3. How MBTLA relates to mLSTM</h3>
         <div class="mechanism">
           <figure><a href="assets/mlstm-figure-8.png" aria-label="Open the original mLSTM block diagram at full size"><img src="assets/mlstm-figure-8.png" width="1173" height="1386" alt="Original mLSTM block with the matrix-memory cell on the left and the output gating path on the right." loading="lazy"></a>
             <figcaption>mLSTM block. Beck et al., <cite>xLSTM: Extended Long Short-Term Memory</cite>, NeurIPS 2024, <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/c2ce2f2701c10a2b2f2ea0bfa43cfaa3-Paper-Conference.pdf#page=27">Fig. 8</a> (cropped).</figcaption></figure>
-          <div><p>In mLSTM, the forget gate <i>f</i> scales both the memory matrix <i>C</i> and its normalizer <i>n</i>. The input gate <i>i</i> controls how much of the current key–value pair is written. <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/c2ce2f2701c10a2b2f2ea0bfa43cfaa3-Paper-Conference.pdf#page=4">Eqs. (16)–(17)</a> give the updates for one head:</p>
+          <div><h4>State updates and write weights</h4><p>In mLSTM, the forget gate <i>f</i> scales both the memory matrix <i>C</i> and its normalizer <i>n</i>. The input gate <i>i</i> controls how much of the current key–value pair is written. <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/c2ce2f2701c10a2b2f2ea0bfa43cfaa3-Paper-Conference.pdf#page=4">Eqs. (16)–(17)</a> give the updates for one head:</p>
             <div class="equations"><div><i>C</i><sub>t</sub> = <i>f</i><sub>t</sub> <i>C</i><sub>t−1</sub> + <i>i</i><sub>t</sub> <i>v</i><sub>t</sub> <i>k</i><sub>t</sub><sup>⊤</sup></div>
             <div><i>n</i><sub>t</sub> = <i>f</i><sub>t</sub> <i>n</i><sub>t−1</sub> + <i>i</i><sub>t</sub> <i>k</i><sub>t</sub></div></div>
-            <p>With unit write weight (<a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/c2ce2f2701c10a2b2f2ea0bfa43cfaa3-Paper-Conference.pdf#page=40">Table 6, forget gate only</a>), these updates have the same form as MBTLA’s after accounting for the key feature map and matrix orientation. Each MBTLA branch projects its existing raw key to a scalar and applies a sigmoid to obtain the retention rate. In the standard model, this key represents four adjacent ERB bands at the current frame.</p>
+            <p>In the forget-only variant, the write weight is fixed at one. The two state updates then match MBTLA’s after substituting its positive key features and accounting for the transpose convention. In each model, a small forget factor discounts earlier frames in both states. <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/c2ce2f2701c10a2b2f2ea0bfa43cfaa3-Paper-Conference.pdf#page=40">xLSTM, Table 6</a>.</p>
           </div>
+        </div>
+        <div class="mechanism-details">
+          <h4>Gate inputs and frequency coverage</h4>
+          <p>The <a href="https://github.com/NX-AI/xlstm/blob/main/xlstm/blocks/mlstm/cell.py">xLSTM reference implementation</a> concatenates queries, keys and values, then projects them to separate input and forget gates for each head. MBTLA reuses the current frame’s raw key within each branch. A linear projection to one scalar, followed by a learned scale, bias and sigmoid, sets the retention rate. Each standard-model branch covers four adjacent ERB bands.</p>
+          <h4>Normalized readout</h4>
+          <p>Both cells read from a matrix memory with a query. In <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/c2ce2f2701c10a2b2f2ea0bfa43cfaa3-Paper-Conference.pdf#page=4">mLSTM Eq. (18)</a>, the denominator is the magnitude of the query–normalizer dot product, bounded below by one. MBTLA applies ELU + 1 to its queries and keys and divides by the sum of the retained positive attention weights. Its implementation floors the denominator at a small positive value for numerical stability.</p>
+          <h4>Evidence in lightweight speech enhancement</h4>
+          <p>In the standard MBTLA model, the retention gates use 1,204 parameters (about 0.33% of the total). On the simulated DNS3 test set, replacing a learned, time-invariant retention rate with the key-dependent gate raises PESQ from 2.26 to 2.29, ESTOI from 77.72% to 78.01%, and SI-SNR from 12.26 to 12.39 dB. This ablation measures the effect of adapting retention within the MBTLA backbone. A direct comparison with an mLSTM block at matched compute remains open.</p>
         </div>
       </section>
     </section>
   </main>
   <noscript><div class="container notice">Enable JavaScript to switch sections and compare audio. <a href="demo/audio/MBTLA/0013.wav">Listen to an MBTLA example</a>.</div></noscript>
-  <footer class="container"><a class="wordmark" href="#top" aria-label="Back to top">MBTLA<span class="title-dot">.</span></a><p>ICASSP 2027 submission</p><a class="back-top" href="#top">Back to top ↑</a></footer>
 </body>
 </html>

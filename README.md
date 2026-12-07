@@ -6,7 +6,7 @@ The page has four switchable sections:
 
 - **Models Introduction:** a concise model overview, the architecture figure, and the manuscript's DNS3 performance comparison with standard and larger configurations. Best values are emphasized within each group, including ties.
 - **Audio Examples:** 20 samples across eight signals, compact waveform seek controls, and always-visible spectrograms. Only one signal plays at a time. Playback position can carry across methods; leaving the audio section pauses playback.
-- **Analysis:** four figures showing temporal behavior, dataset statistics, branch-specific memory, and TRA/context RMS. The last figure uses a shared absolute RMS scale without per-branch numeric overlays.
+- **Visualization and Analysis:** four figures showing temporal behavior, dataset statistics, branch-specific memory, and TRA/context RMS. The last figure uses a shared absolute RMS scale without per-branch numeric overlays.
 
 - **Paper Supplement:** planned on-device and public DNS evaluations, with separate tables for paired and unpaired audio, and a comparison with the mLSTM state updates.
 
