@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#183d51">
   <title>MBTLA | Supplementary Material</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=20261028-intro">
+  <link rel="stylesheet" href="assets/style.css?v=20261208-supplement">
   <script src="assets/app.js?v=20261028" defer></script>
 </head>
 <body>
@@ -23,6 +23,7 @@
       <button class="tab-button" type="button" id="tab-results" role="tab" aria-selected="true" aria-controls="results" tabindex="0">Models Introduction</button>
       <button class="tab-button" type="button" id="tab-audio" role="tab" aria-selected="false" aria-controls="audio" tabindex="-1">Audio Examples</button>
       <button class="tab-button" type="button" id="tab-analysis" role="tab" aria-selected="false" aria-controls="analysis" tabindex="-1">Analysis</button>
+      <button class="tab-button" type="button" id="tab-supplement" role="tab" aria-selected="false" aria-controls="supplement" tabindex="-1">Paper Supplement</button>
     </div>
   </nav>
   <main id="main">
@@ -89,6 +90,56 @@
       <div class="visual-heading" id="channel-and-context"><p class="eyebrow">CHANNELS & TEMPORAL FEATURES</p><h3>Channel gating and attention output</h3></div>
       <figure class="paper-figure detailed-figure"><div class="figure-topline"><span>FIGURE 5 / TRA AND LINEAR ATTENTION</span><a href="assets/tra-la-activity.png" target="_blank" rel="noopener">Open full size ↗</a></div><div class="figure-scroll"><a href="assets/tra-la-activity.png" target="_blank" rel="noopener" aria-label="Open the TRA and Linear Attention subfigures at full size"><img src="assets/tra-la-activity.png" alt="Subfigure a: mean TRA sigmoid gates over time and 40 channels for each block. Subfigure b: absolute Linear Attention context RMS over time and four branches, with a shared yellow-to-red color scale." loading="lazy" width="6900" height="4320"></a></div><figcaption><strong>Figure 5.</strong> <strong>(a)</strong> Mean TRA gates across time and channels. <strong>(b)</strong> Absolute RMS of the Linear Attention context, measured before residual addition and output normalization. Both average 1,000 test utterances; each row uses a shared color scale across all blocks. <span class="mobile-figure-hint">Swipe horizontally to inspect the panels.</span></figcaption></figure>
       <div class="visual-copy"><p><strong>(a) Channel gating.</strong> TRA scales channels selectively. Its overall mean is about 0.65 in the first two blocks and 0.45 in Block 7. <strong>(b) Context magnitude.</strong> Attention output RMS generally increases with depth, although Block 5 shows a decrease. Memory span and output magnitude differ: Block 6, Branch 2 has a short lookback of 0.087 seconds but the largest RMS in that block, 0.711.</p><p class="fine-print">Samples are aligned by mixture onset, so averaging smooths utterance-specific changes. RMS describes learned feature magnitude rather than a branch’s importance to enhancement quality.</p></div>
+    </section>
+    <section class="section container tab-panel" id="supplement" role="tabpanel" aria-labelledby="tab-supplement" tabindex="0" hidden>
+      <h2>Paper Supplement</h2>
+      <section class="supp-section">
+        <h3>On-device streaming performance</h3>
+        <p>Planned measurements use the standard MBTLA model (34.6M MAC/s, 0.367M parameters). Each call processes one 16-ms hop and carries the recurrent state into the next frame. Frame times include STFT, enhancement and inverse STFT. Empty cells denote pending measurements.</p>
+        <div class="compact-scroll" role="region" aria-label="Streaming measurements" tabindex="0">
+          <table class="compact-table">
+            <caption>Batch size 1 · Single-thread inference</caption>
+            <thead><tr><th scope="col">Platform</th><th scope="col">Device / runtime</th><th scope="col">RTF (%)</th><th scope="col">Median (ms/frame)</th><th scope="col">P95 (ms/frame)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Arm single-board computer</th><td></td><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Embedded target</th><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="supp-section">
+        <h3>Public DNS test sets</h3>
+        <p>The planned evaluation uses one 16-kHz checkpoint trained on DNS3 mixtures with additional DiDiSpeech speech, without test-set fine-tuning. Paired synthetic clips support reference-based scores. For recordings released without an aligned clean target, DNSMOS P.835 estimates speech quality (SIG), background quality (BAK) and overall quality (OVRL).</p>
+        <div class="compact-scroll" role="region" aria-label="Reference-based scores" tabindex="0">
+          <table class="compact-table"><caption>Paired clean reference</caption>
+            <thead><tr><th scope="col">Test split</th><th scope="col">PESQ</th><th scope="col">ESTOI (%)</th><th scope="col">SI-SNR (dB)</th></tr></thead>
+            <tbody><tr><th scope="row">DNS1 · Synthetic without reverb</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">DNS1 · Synthetic with reverb</th><td></td><td></td><td></td></tr></tbody>
+          </table>
+        </div>
+        <div class="compact-scroll" role="region" aria-label="DNSMOS scores" tabindex="0">
+          <table class="compact-table"><caption>No paired clean reference · DNSMOS P.835</caption>
+            <thead><tr><th scope="col">Test split</th><th scope="col">SIG</th><th scope="col">BAK</th><th scope="col">OVRL</th></tr></thead>
+            <tbody><tr><th scope="row">DNS1 · Real recordings</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">DNS3 · V3 blind, 16 kHz</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">DNS5 · Blind, headset</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">DNS5 · Blind, speakerphone</th><td></td><td></td><td></td></tr></tbody>
+          </table>
+        </div>
+        <p class="source-note">The DNS3 blind row covers the 600 V3 clips in the combined V2/V3 release. DNS5 supplies separate speaker-enrollment clips for both tracks. MBTLA uses only the noisy input. Both DNS3 and DNS5 also publish development sets. The blind rows above use the evaluation releases. <a href="https://github.com/microsoft/DNS-Challenge/blob/interspeech2020/master/datasets/test_set/README.md">DNS1</a> · <a href="https://github.com/microsoft/DNS-Challenge/blob/master/download_dns_v2_v3_blindset.sh">DNS3 blind</a> / <a href="https://github.com/microsoft/DNS-Challenge/blob/master/README-DNS3.md">dev</a> · <a href="https://github.com/microsoft/DNS-Challenge/blob/master/download-dns5-blind-testset.sh">DNS5 blind</a> / <a href="https://github.com/microsoft/DNS-Challenge/blob/master/download-dns5-dev-testset.sh">dev</a>.</p>
+      </section>
+      <section class="supp-section">
+        <h3>How MBTLA relates to mLSTM</h3>
+        <div class="mechanism">
+          <figure><a href="assets/mlstm-figure-8.png" aria-label="Open the original mLSTM block diagram at full size"><img src="assets/mlstm-figure-8.png" width="1173" height="1386" alt="Original mLSTM block with the matrix-memory cell on the left and the output gating path on the right." loading="lazy"></a>
+            <figcaption>mLSTM block. Beck et al., <cite>xLSTM: Extended Long Short-Term Memory</cite>, NeurIPS 2024, <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/c2ce2f2701c10a2b2f2ea0bfa43cfaa3-Paper-Conference.pdf#page=27">Fig. 8</a> (cropped).</figcaption></figure>
+          <div><p>In mLSTM, the forget gate <i>f</i> scales both the memory matrix <i>C</i> and its normalizer <i>n</i>. The input gate <i>i</i> controls how much of the current key–value pair is written. <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/c2ce2f2701c10a2b2f2ea0bfa43cfaa3-Paper-Conference.pdf#page=4">Eqs. (16)–(17)</a> give the updates for one head:</p>
+            <div class="equations"><div><i>C</i><sub>t</sub> = <i>f</i><sub>t</sub> <i>C</i><sub>t−1</sub> + <i>i</i><sub>t</sub> <i>v</i><sub>t</sub> <i>k</i><sub>t</sub><sup>⊤</sup></div>
+            <div><i>n</i><sub>t</sub> = <i>f</i><sub>t</sub> <i>n</i><sub>t−1</sub> + <i>i</i><sub>t</sub> <i>k</i><sub>t</sub></div></div>
+            <p>With unit write weight (<a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/c2ce2f2701c10a2b2f2ea0bfa43cfaa3-Paper-Conference.pdf#page=40">Table 6, forget gate only</a>), these updates have the same form as MBTLA’s after accounting for the key feature map and matrix orientation. Each MBTLA branch projects its existing raw key to a scalar and applies a sigmoid to obtain the retention rate. In the standard model, this key represents four adjacent ERB bands at the current frame.</p>
+          </div>
+        </div>
+      </section>
     </section>
   </main>
   <noscript><div class="container notice">Enable JavaScript to switch sections and compare audio. <a href="demo/audio/MBTLA/0013.wav">Listen to an MBTLA example</a>.</div></noscript>

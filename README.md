@@ -2,13 +2,15 @@
 
 Supplementary page for **Multi-Branch Temporal Linear Attention with Adaptive Retention Gate for Lightweight Speech Enhancement**.
 
-The page has three switchable sections:
+The page has four switchable sections:
 
 - **Models Introduction:** a concise model overview, the architecture figure, and the manuscript's DNS3 performance comparison with standard and larger configurations. Best values are emphasized within each group, including ties.
 - **Audio Examples:** 20 samples across eight signals, compact waveform seek controls, and always-visible spectrograms. Only one signal plays at a time. Playback position can carry across methods; leaving the audio section pauses playback.
 - **Analysis:** four figures showing temporal behavior, dataset statistics, branch-specific memory, and TRA/context RMS. The last figure uses a shared absolute RMS scale without per-branch numeric overlays.
 
-The page displays no author names, affiliations, contact details, or repository links. Hosting account and repository history remain outside the page content.
+- **Paper Supplement:** planned on-device and public DNS evaluations, with separate tables for paired and unpaired audio, and a comparison with the mLSTM state updates.
+
+The page displays no submission-author names, affiliations, contact details, or submission-author repository links. Hosting account and repository history remain outside the page content.
 
 ## Local preview
 
