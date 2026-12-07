@@ -207,6 +207,7 @@ footer p { margin: 0; }
 /* Reading sizes and line lengths shared across the four panels. */
 .desktop-break { display: none; }
 h1, h2, h3, .section-aside { text-wrap: balance; }
+.title-phrase { white-space: nowrap; }
 .model-introduction, .visual-copy, .section-description, .insight p, .supp-section p {
   max-width: 84ch; font-size: clamp(16px, 1.22vw, 18px); line-height: 1.7; text-wrap: pretty;
 }
@@ -239,7 +240,7 @@ h1, h2, h3, .section-aside { text-wrap: balance; }
 @media (max-width: 620px) {
   .tab-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 26rem; margin: auto; }
   .tab-button { font-size: 13px; padding: 6px; min-height: 36px; }
-  .compact-table { font-size: 14px; min-width: 22rem; }
+  .compact-table { font-size: 14px; min-width: 18rem; }
   .compact-table th, .compact-table td { padding: .44rem .6rem; }
   .mechanism { grid-template-columns: 1fr; }
   .mechanism figure { max-width: 17rem; }
