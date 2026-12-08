@@ -44,9 +44,9 @@ h2 { margin: 0; color: var(--ink); font-size: clamp(25px,2.3vw,31px); font-weigh
 .results-table { width: 100%; border-collapse: collapse; color: #243541; font-size: 15px; line-height: 1.35; font-variant-numeric: tabular-nums; }
 .results-table caption { text-align: left; padding: 11px 14px; color: var(--ink); font-size: 16px; font-weight: 650; }
 .results-table th, .results-table td { padding: 6px 7px; text-align: center; white-space: nowrap; border-bottom: 1px solid #d3dce0; }
-.results-table thead { background: var(--ink); color: #fff; }
-.results-table thead th { font-size: 13px; font-weight: 650; border-color: #68808d; }
-.results-table thead th span { color: #e2ebef; font-size: 12px; font-weight: 500; }
+.results-table thead { background: #e5edf1; color: #203641; }
+.results-table thead th { font-size: 13px; font-weight: 650; border-color: #a8bac3; }
+.results-table thead th span { color: #425865; font-size: 12px; font-weight: 500; }
 .results-table tbody th { font-weight: 500; }
 .results-table tr > th[scope="row"], .results-table th[scope="rowgroup"], .results-table thead tr:first-child > th:first-child { text-align: left; padding-left: 14px; }
 .results-table .reference { color: #455663; }
