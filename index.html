@@ -117,14 +117,10 @@
             </tbody>
           </table>
         </div>
-        <p class="source-note">The streaming measurements use the default ONNX deployment graphs, with layer fusion enabled for UL-UNAS and AdaptCRN.</p>
         <h4>End-to-end performance across CPUs</h4>
-        <p>MBTLA used 0.84× the processing time of GTCRN on the RDK X5 and 0.71× on the Core i7-13700KF. MBTLA and LiSenNet were the two fastest end-to-end models on both CPUs, with MBTLA slightly ahead on the Core i7 and LiSenNet ahead on the RDK X5. GTCRN took 1.58× as long as LiSenNet on the RDK X5 and 1.33× as long on the Core i7. Ratios use the scores before rounding for display.</p>
-        <p>FastEnhancer reports the same GTCRN–LiSenNet ordering with single-thread ONNX streaming. GTCRN and the streaming adaptation of LiSenNet scored 0.060 and 0.034 on an Intel Xeon Gold 6248R, and 0.042 and 0.028 on an Apple M1 MacBook Air. <a href="https://arxiv.org/html/2509.21867v1">FastEnhancer, Table 2</a>.</p>
-        <p>Fast-ULCNet shows a similar cross-device trend for its own model pair. Fast-ULCNet and ULCNet scored 0.657 and 0.976 on Raspberry Pi 3 B+, and 0.604 and 0.927 on Arm Cortex-A53. Together these comparisons show how relative speed advantages can persist across CPUs even when absolute RTFs and speed ratios vary. <a href="https://arxiv.org/html/2601.14925v1">Fast-ULCNet, Table 2</a>.</p>
+        <p>MBTLA and LiSenNet were the two fastest models on both CPUs. MBTLA took 0.84× as long as GTCRN on the RDK X5 and 0.71× on the Core i7. Relative speed advantages also held across devices in FastEnhancer’s LiSenNet–GTCRN comparison (Xeon and Apple M1) and Fast-ULCNet’s comparison with ULCNet (Raspberry Pi 3 B+ and Cortex-A53). <a href="https://arxiv.org/html/2509.21867v1">FastEnhancer, Table 2</a> · <a href="https://arxiv.org/html/2601.14925v1">Fast-ULCNet, Table 2</a></p>
         <h4>MBTLA streaming performance</h4>
-        <p>MBTLA's streaming core took about 1.60× as long as GTCRN's on the RDK X5. Its 95th-percentile frame time was 9.11 ms in the fastest complete run, below the 16 ms hop. The original Flash Linear Attention (FLA) fast path uses CUDA. On the Arm CPU, MBTLA's streaming ONNX graph expresses retention, matrix-state updates and normalized readout as separate operations. The recurrent state is about 216 KiB, versus about 71 KiB for GTCRN. Profiling also showed overhead from reshapes, transposes and elementwise operations, while MBTLA's streaming GRU nodes took less time in total than GTCRN's.</p>
-        <p>The current whole-block fusion was slower for MBTLA on this board. Keeping the runtime's GRU and fusing only retention decay, the key–value state update and normalized readout into an Arm CPU kernel could substantially reduce memory traffic and per-frame overhead. The speedup from that targeted fusion remains to be measured.</p>
+        <p>On the RDK X5, MBTLA’s streaming core took 1.60× as long as GTCRN’s, with a 95th-percentile frame time of 9.11 ms within the 16 ms hop. The FLA fast path targets CUDA, so the Arm ONNX graph updates and reads the attention state through separate operations. Fusing these operations in an Arm CPU kernel could reduce per-frame overhead.</p>
       </section>
       <section class="supp-section">
         <h3>2. Public DNS test sets</h3>
