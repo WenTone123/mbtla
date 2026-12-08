@@ -227,7 +227,8 @@ h1, h2, h3, .section-aside { text-wrap: balance; }
 .dns-split summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .dns-split .compact-scroll { margin-top: 0; }
 .dns-scores th, .dns-scores td { white-space: nowrap; }
-.dns-scores td, .dns-scores thead th:not(:first-child) { text-align: right; }
+.dns-scores td, .dns-scores thead th { text-align: center; vertical-align: middle; }
+.dns-scores colgroup + colgroup { border-left: 1px solid var(--line); }
 .dns-scores tbody tr:last-child { background: var(--light); }
 .dns-scores tbody tr:last-child th { font-weight: 700; }
 .supp-section .source-note, .mechanism figcaption { font-size: 14px; color: var(--muted); line-height: 1.55; }
