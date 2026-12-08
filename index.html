@@ -110,19 +110,19 @@
       </section>
       <section class="supp-section">
         <h3>2. Public DNS test sets</h3>
-        <p>We evaluated the six standard configurations from Table I and the unprocessed noisy input on seven public DNS subsets without paired clean references. Training used DNS3 mixtures with additional speech from DiDiSpeech. For each model, we used a single checkpoint across all subsets and processed each recording at 16 kHz. On both DNS5 tracks, we used only the noisy input.</p>
-        <p>Each recording contributes equally to the pooled mean. All six scores are non-intrusive estimates, and higher values indicate better predicted quality. DNSMOS P.835 reports speech quality (SIG), background quality (BAK) and overall quality (OVRL).</p>
-        <div class="compact-scroll dns-scroll" role="region" aria-label="All seven subsets · 3,341 recordings" tabindex="0">
-          <table class="compact-table dns-scores"><caption>All seven subsets · 3,341 recordings</caption>
+        <p>We evaluated the six standard configurations from Table I and the unprocessed noisy input on four public DNS subsets without paired clean references. Training used DNS3 mixtures with additional speech from DiDiSpeech. For each model, we used a single checkpoint across all subsets and processed each recording at 16 kHz. On both DNS5 tracks, we used only the noisy input.</p>
+        <p>The combined table pools DNS1 real recordings, DNS3 blind and both DNS5 blind tracks. Each of the 1,652 recordings contributes equally. All six scores are non-intrusive estimates, and higher values indicate better predicted quality. DNSMOS P.835 reports speech quality (SIG), background quality (BAK) and overall quality (OVRL).</p>
+        <div class="compact-scroll dns-scroll" role="region" aria-label="Combined scores across DNS1, DNS3 and DNS5 · 1,652 recordings" tabindex="0">
+          <table class="compact-table dns-scores"><caption>Combined scores across DNS1, DNS3 and DNS5 · 1,652 recordings</caption>
             <thead><tr><th scope="col">Model</th><th scope="col">P.808</th><th scope="col">SIG</th><th scope="col">BAK</th><th scope="col">OVRL</th><th scope="col">UTMOS</th><th scope="col">NISQA</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Noisy input</th><td>3.027</td><td>3.077</td><td>2.515</td><td>2.242</td><td>1.673</td><td>2.100</td></tr>
-              <tr><th scope="row">GTCRN</th><td>3.553</td><td>3.121</td><td>3.835</td><td>2.773</td><td>1.995</td><td>2.878</td></tr>
-              <tr><th scope="row">LiSenNet</th><td>3.563</td><td>3.145</td><td>3.858</td><td>2.803</td><td>2.021</td><td>2.962</td></tr>
-              <tr><th scope="row">UL-UNAS</th><td>3.611</td><td>3.159</td><td>3.924</td><td>2.843</td><td>2.065</td><td>2.979</td></tr>
-              <tr><th scope="row">AdaptCRN</th><td>3.601</td><td>3.166</td><td>3.916</td><td>2.846</td><td>2.067</td><td>3.025</td></tr>
-              <tr><th scope="row">FastEnhancer-Base</th><td>3.609</td><td>3.156</td><td>3.911</td><td>2.834</td><td>2.083</td><td>3.007</td></tr>
-              <tr><th scope="row">MBTLA</th><td>3.598</td><td>3.182</td><td>3.907</td><td>2.854</td><td>2.067</td><td>2.995</td></tr>
+              <tr><th scope="row">Noisy input</th><td>3.028</td><td>3.099</td><td>2.562</td><td>2.274</td><td>1.679</td><td>2.151</td></tr>
+              <tr><th scope="row">GTCRN</th><td>3.538</td><td>3.132</td><td>3.815</td><td>2.773</td><td>1.949</td><td>2.857</td></tr>
+              <tr><th scope="row">LiSenNet</th><td>3.547</td><td>3.157</td><td>3.829</td><td>2.802</td><td>1.973</td><td>2.939</td></tr>
+              <tr><th scope="row">UL-UNAS</th><td>3.584</td><td>3.163</td><td>3.902</td><td>2.838</td><td>2.009</td><td>2.938</td></tr>
+              <tr><th scope="row">AdaptCRN</th><td>3.574</td><td>3.172</td><td>3.891</td><td>2.842</td><td>2.007</td><td>2.989</td></tr>
+              <tr><th scope="row">FastEnhancer-Base</th><td>3.589</td><td>3.164</td><td>3.889</td><td>2.833</td><td>2.027</td><td>2.976</td></tr>
+              <tr><th scope="row">MBTLA</th><td>3.576</td><td>3.186</td><td>3.878</td><td>2.846</td><td>2.016</td><td>2.969</td></tr>
             </tbody>
           </table>
         </div>
@@ -144,23 +144,6 @@
         </div>
         </details>
         <details class="dns-split">
-          <summary>DNS3 · Development · 448 recordings</summary>
-        <div class="compact-scroll dns-scroll" role="region" aria-label="DNS3 · Development · Mean scores" tabindex="0">
-          <table class="compact-table dns-scores"><caption>DNS3 · Development · Mean scores</caption>
-            <thead><tr><th scope="col">Model</th><th scope="col">P.808</th><th scope="col">SIG</th><th scope="col">BAK</th><th scope="col">OVRL</th><th scope="col">UTMOS</th><th scope="col">NISQA</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Noisy input</th><td>2.919</td><td>2.888</td><td>2.343</td><td>2.111</td><td>1.606</td><td>1.921</td></tr>
-              <tr><th scope="row">GTCRN</th><td>3.460</td><td>2.994</td><td>3.861</td><td>2.701</td><td>1.914</td><td>2.745</td></tr>
-              <tr><th scope="row">LiSenNet</th><td>3.482</td><td>3.039</td><td>3.902</td><td>2.749</td><td>1.942</td><td>2.840</td></tr>
-              <tr><th scope="row">UL-UNAS</th><td>3.536</td><td>3.070</td><td>3.971</td><td>2.799</td><td>1.974</td><td>2.870</td></tr>
-              <tr><th scope="row">AdaptCRN</th><td>3.521</td><td>3.053</td><td>3.939</td><td>2.782</td><td>1.977</td><td>2.903</td></tr>
-              <tr><th scope="row">FastEnhancer-Base</th><td>3.530</td><td>3.053</td><td>3.954</td><td>2.776</td><td>1.985</td><td>2.873</td></tr>
-              <tr><th scope="row">MBTLA</th><td>3.508</td><td>3.077</td><td>3.944</td><td>2.792</td><td>1.960</td><td>2.843</td></tr>
-            </tbody>
-          </table>
-        </div>
-        </details>
-        <details class="dns-split">
           <summary>DNS3 · Blind · 600 recordings</summary>
         <div class="compact-scroll dns-scroll" role="region" aria-label="DNS3 · Blind · Mean scores" tabindex="0">
           <table class="compact-table dns-scores"><caption>DNS3 · Blind · Mean scores</caption>
@@ -173,40 +156,6 @@
               <tr><th scope="row">AdaptCRN</th><td>3.513</td><td>3.103</td><td>3.972</td><td>2.821</td><td>1.916</td><td>2.888</td></tr>
               <tr><th scope="row">FastEnhancer-Base</th><td>3.527</td><td>3.091</td><td>3.963</td><td>2.808</td><td>1.932</td><td>2.867</td></tr>
               <tr><th scope="row">MBTLA</th><td>3.516</td><td>3.111</td><td>3.952</td><td>2.820</td><td>1.916</td><td>2.863</td></tr>
-            </tbody>
-          </table>
-        </div>
-        </details>
-        <details class="dns-split">
-          <summary>DNS5 · Development · Headset · 641 recordings</summary>
-        <div class="compact-scroll dns-scroll" role="region" aria-label="DNS5 · Development · Headset · Mean scores" tabindex="0">
-          <table class="compact-table dns-scores"><caption>DNS5 · Development · Headset · Mean scores</caption>
-            <thead><tr><th scope="col">Model</th><th scope="col">P.808</th><th scope="col">SIG</th><th scope="col">BAK</th><th scope="col">OVRL</th><th scope="col">UTMOS</th><th scope="col">NISQA</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Noisy input</th><td>3.069</td><td>3.085</td><td>2.669</td><td>2.294</td><td>1.708</td><td>2.163</td></tr>
-              <tr><th scope="row">GTCRN</th><td>3.564</td><td>3.147</td><td>3.879</td><td>2.797</td><td>2.062</td><td>2.933</td></tr>
-              <tr><th scope="row">LiSenNet</th><td>3.560</td><td>3.160</td><td>3.903</td><td>2.820</td><td>2.076</td><td>2.993</td></tr>
-              <tr><th scope="row">UL-UNAS</th><td>3.633</td><td>3.174</td><td>3.964</td><td>2.860</td><td>2.136</td><td>3.046</td></tr>
-              <tr><th scope="row">AdaptCRN</th><td>3.621</td><td>3.186</td><td>3.959</td><td>2.866</td><td>2.142</td><td>3.093</td></tr>
-              <tr><th scope="row">FastEnhancer-Base</th><td>3.618</td><td>3.175</td><td>3.947</td><td>2.852</td><td>2.149</td><td>3.056</td></tr>
-              <tr><th scope="row">MBTLA</th><td>3.606</td><td>3.199</td><td>3.956</td><td>2.876</td><td>2.135</td><td>3.054</td></tr>
-            </tbody>
-          </table>
-        </div>
-        </details>
-        <details class="dns-split">
-          <summary>DNS5 · Development · Speakerphone · 600 recordings</summary>
-        <div class="compact-scroll dns-scroll" role="region" aria-label="DNS5 · Development · Speakerphone · Mean scores" tabindex="0">
-          <table class="compact-table dns-scores"><caption>DNS5 · Development · Speakerphone · Mean scores</caption>
-            <thead><tr><th scope="col">Model</th><th scope="col">P.808</th><th scope="col">SIG</th><th scope="col">BAK</th><th scope="col">OVRL</th><th scope="col">UTMOS</th><th scope="col">NISQA</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Noisy input</th><td>3.056</td><td>3.148</td><td>2.349</td><td>2.193</td><td>1.672</td><td>2.025</td></tr>
-              <tr><th scope="row">GTCRN</th><td>3.654</td><td>3.158</td><td>3.823</td><td>2.798</td><td>2.109</td><td>2.973</td></tr>
-              <tr><th scope="row">LiSenNet</th><td>3.672</td><td>3.176</td><td>3.854</td><td>2.827</td><td>2.152</td><td>3.083</td></tr>
-              <tr><th scope="row">UL-UNAS</th><td>3.720</td><td>3.197</td><td>3.909</td><td>2.870</td><td>2.211</td><td>3.098</td></tr>
-              <tr><th scope="row">AdaptCRN</th><td>3.713</td><td>3.209</td><td>3.922</td><td>2.886</td><td>2.220</td><td>3.145</td></tr>
-              <tr><th scope="row">FastEnhancer-Base</th><td>3.716</td><td>3.191</td><td>3.904</td><td>2.862</td><td>2.242</td><td>3.138</td></tr>
-              <tr><th scope="row">MBTLA</th><td>3.715</td><td>3.230</td><td>3.909</td><td>2.897</td><td>2.212</td><td>3.121</td></tr>
             </tbody>
           </table>
         </div>
@@ -245,7 +194,7 @@
           </table>
         </div>
         </details>
-        <p class="source-note">The DNS1 real-recording subset covers 299 of the 300 released clips. The DNS3 blind subset contains the 600 wideband clips from the V3 release. DNS5 recordings were resampled from 48 to 16 kHz. Dataset releases: <a href="https://github.com/microsoft/DNS-Challenge/blob/interspeech2020/master/datasets/test_set/README.md">DNS1</a> · <a href="https://github.com/microsoft/DNS-Challenge/blob/master/download_dns_v2_v3_blindset.sh">DNS3 blind</a> / <a href="https://github.com/microsoft/DNS-Challenge/blob/master/README-DNS3.md">dev</a> · <a href="https://github.com/microsoft/DNS-Challenge/blob/master/download-dns5-blind-testset.sh">DNS5 blind</a> / <a href="https://github.com/microsoft/DNS-Challenge/blob/master/download-dns5-dev-testset.sh">dev</a>.</p>
+        <p class="source-note">The DNS1 real-recording subset covers 299 of the 300 released clips. The DNS3 blind subset contains the 600 wideband clips from the V3 release. DNS5 recordings were resampled from 48 to 16 kHz. Dataset releases: <a href="https://github.com/microsoft/DNS-Challenge/blob/interspeech2020/master/datasets/test_set/README.md">DNS1</a> · <a href="https://github.com/microsoft/DNS-Challenge/blob/master/download_dns_v2_v3_blindset.sh">DNS3 blind</a> · <a href="https://github.com/microsoft/DNS-Challenge/blob/master/download-dns5-blind-testset.sh">DNS5 blind</a>.</p>
       </section>
       <section class="supp-section">
         <h3>3. How MBTLA relates to mLSTM</h3>
@@ -264,7 +213,7 @@
           <h4>Normalized readout</h4>
           <p>Both cells read from a matrix memory with a query. In <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/c2ce2f2701c10a2b2f2ea0bfa43cfaa3-Paper-Conference.pdf#page=4">mLSTM Eq. (18)</a>, the denominator is the magnitude of the query–normalizer dot product, bounded below by one. MBTLA applies ELU + 1 to its queries and keys and divides by the sum of the retained positive attention weights. Its implementation floors the denominator at a small positive value for numerical stability.</p>
           <h4>Evidence in lightweight speech enhancement</h4>
-          <p>In the standard MBTLA model, the retention gates use 1,204 parameters (about 0.33% of the total). On the simulated DNS3 test set, replacing a learned, time-invariant retention rate with the key-dependent gate raises PESQ from 2.26 to 2.29, ESTOI from 77.72% to 78.01%, and SI-SNR from 12.26 to 12.39 dB. This ablation measures the effect of adapting retention within the MBTLA backbone. A direct comparison with an mLSTM block at matched compute remains open.</p>
+          <p>In the standard MBTLA model, the retention gates use 1,204 parameters (about 0.33% of the total). On the simulated DNS3 test set, replacing a learned, time-invariant retention rate with the key-dependent gate raises the reported PESQ from 2.260 to 2.290, ESTOI from 77.720% to 78.010%, and SI-SNR from 12.260 to 12.390 dB. This ablation measures the effect of adapting retention within the MBTLA backbone. A direct comparison with an mLSTM block at matched compute remains open.</p>
         </div>
       </section>
     </section>
