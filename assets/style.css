@@ -38,21 +38,21 @@ h2 { margin: 0; color: var(--ink); font-size: clamp(25px,2.3vw,31px); font-weigh
 .performance-heading { margin: 36px 0 13px; }
 .performance-heading h3 { margin: 0; font-size: 25px; color: var(--ink); line-height: 1.4; letter-spacing: -.5px; }
 .fine-print { font-size: 11px; line-height: 1.8; color: var(--muted); margin: 13px 0 0; }
-.table-card { border: 1px solid var(--line); border-radius: 7px; background: white; overflow: hidden; }
+.table-card { max-width: 54rem; border: 1px solid #9eafb8; border-radius: 6px; background: white; overflow: hidden; }
+#table-note { max-width: 54rem; }
 .table-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
-.results-table { width: 100%; min-width: 1010px; border-collapse: collapse; font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; }
-.results-table caption { text-align: left; padding: 17px 19px; color: var(--ink); font-size: 13px; font-weight: 650; border-bottom: 1px solid var(--line); }
-.results-table th, .results-table td { padding: 10px 11px; text-align: center; white-space: nowrap; border-bottom: 1px solid #e8edef; }
-.results-table thead { background: #f2f6f6; color: var(--ink); }
-.results-table thead th { font-size: 11px; font-weight: 650; }
-.results-table thead th span { color: var(--muted); font-size: 10px; font-weight: 500; }
+.results-table { width: 100%; border-collapse: collapse; color: #243541; font-size: 15px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.results-table caption { text-align: left; padding: 11px 14px; color: var(--ink); font-size: 16px; font-weight: 650; }
+.results-table th, .results-table td { padding: 6px 7px; text-align: center; white-space: nowrap; border-bottom: 1px solid #d3dce0; }
+.results-table thead { background: var(--ink); color: #fff; }
+.results-table thead th { font-size: 13px; font-weight: 650; border-color: #68808d; }
+.results-table thead th span { color: #e2ebef; font-size: 12px; font-weight: 500; }
 .results-table tbody th { font-weight: 500; }
-.results-table tr > :first-child { text-align: left; padding-left: 19px; }
-.results-table thead tr:nth-child(2) > :first-child { text-align: center; padding-left: 11px; }
-.results-table .reference { color: var(--muted); }
-.results-table .table-group th { background: #f5f8f8; color: var(--blue); font-size: 10px; letter-spacing: .5px; font-weight: 700; padding-top: 9px; padding-bottom: 9px; }
-.results-table .proposed { background: #edf5ef; color: var(--ink); }
-.results-table .proposed th { font-weight: 750; box-shadow: inset 3px 0 #5b9278; }
+.results-table tr > th[scope="row"], .results-table th[scope="rowgroup"], .results-table thead tr:first-child > th:first-child { text-align: left; padding-left: 14px; }
+.results-table .reference { color: #455663; }
+.results-table .table-group th { background: #cbd9e0; color: #203c4b; font-size: 13px; font-weight: 700; }
+.results-table .proposed { background: #d2e7da; color: #173e2e; }
+.results-table .proposed th { font-weight: 750; box-shadow: inset 4px 0 #29714e; }
 .results-table strong { color: var(--ink); font-weight: 750; }
 .results-table tr:last-child > * { border-bottom: 0; }
 .mobile-table-hint { display: none; font-size: 11px; color: var(--blue); margin: 8px 0 0; }
@@ -206,10 +206,6 @@ h1, h2, h3, .section-aside { text-wrap: balance; }
 .model-introduction .model-lead { font-size: clamp(18px, 1.6vw, 22px); }
 .paper-figure figcaption, .spectrogram-comparison figcaption { font-size: 15px; line-height: 1.65; text-wrap: pretty; }
 .fine-print, .section-aside, .playback-status, .sync-label, .listening-heading p { font-size: 13px; }
-.results-table { font-size: 15px; }
-.results-table caption { font-size: 16px; }
-.results-table thead th, .results-table .table-group th { font-size: 13px; }
-.results-table thead th span { font-size: 12px; }
 .supp-section { max-width: 900px; margin-top: 2rem; }
 .supp-section + .supp-section { border-top: 1px solid var(--line); padding-top: 1.6rem; }
 .supp-section h3 { margin: 0; color: var(--ink); font-size: clamp(20px, 2vw, 25px); line-height: 1.3; }
